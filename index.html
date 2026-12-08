@@ -112,6 +112,27 @@ section { scroll-margin-top: 32px; }
 .tags li { font: 500 12.5px/1 var(--mono); background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 10px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 500 14px/1.4 var(--mono); }
 
+/* Home lab: the network diagram stands in for a screenshot, and the ticket log sits in a collapsible panel. */
+.shot svg { display: block; width: 100%; height: 100%; }
+.dg-box { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+.dg-box.hl { fill: var(--accent-soft); stroke: var(--accent); }
+.dg-box.plan { stroke-dasharray: 8 6; }
+.dg-line { stroke: var(--muted); stroke-width: 2; fill: none; }
+.dg-t { font: 600 21px var(--display); fill: var(--ink); }
+.dg-s { font: 400 17px var(--body); fill: var(--muted); }
+.dg-m { font: 500 15px var(--mono); fill: var(--muted); }
+.log { max-width: 62ch; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.log summary { cursor: pointer; padding: 14px 16px; font: 500 14px/1.4 var(--mono); color: var(--accent); }
+.log summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.log-body { padding: 0 16px 16px; display: grid; gap: 18px; }
+.log h4 { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.tickets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tickets li { padding-block: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; font-size: 15px; }
+.tickets .tid { font: 500 12.5px/1.4 var(--mono); color: var(--muted); }
+.tickets b { font-weight: 600; }
+.log ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 15px; }
+.log code { font: 400 13.5px var(--mono); background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+
 .more { display: grid; gap: 0; border-top: 1px solid var(--line); }
 .more article { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; padding-block: 22px; border-bottom: 1px solid var(--line); }
 .more .shot { align-self: start; }
@@ -237,6 +258,8 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; max-widt
           <div class="job-head"><h3>Home lab</h3><span class="meta">3+ years</span></div>
           <ul>
             <li>Hands-on networking and security practice with Windows and Linux machines, virtual machines, DNS, DHCP and VPN configuration.</li>
+            <li>Current build: a three-machine network with a hardened Debian server running Pi-hole for DNS and DHCP,
+              with every problem logged as a ticket. <a href="#homelab">See the project below.</a></li>
           </ul>
         </article>
       </div>
@@ -246,6 +269,98 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; max-widt
       <div class="label">Projects</div>
       <div id="featured"></div>
     </section>
+
+    <template id="homelab-diagram">
+      <svg viewBox="0 0 960 600" role="img" aria-label="Network diagram: internet to the Xfinity gateway, then a gigabit switch connecting a Windows workstation, a Debian server running Pi-hole and Docker, and an AI node">
+        <path class="dg-line" d="M480 84V120M480 184V224M480 288V330M160 330H800M160 330V360M480 330V360M800 330V360"/>
+        <rect class="dg-box" x="370" y="36" width="220" height="48" rx="10"/>
+        <text class="dg-t" x="480" y="67" text-anchor="middle">Internet · 1 Gbps</text>
+        <rect class="dg-box" x="310" y="120" width="340" height="64" rx="10"/>
+        <text class="dg-t" x="480" y="147" text-anchor="middle">gw01 · Xfinity gateway</text>
+        <text class="dg-m" x="480" y="172" text-anchor="middle">router + Wi-Fi · 10.0.0.1</text>
+        <text class="dg-m" x="494" y="210">CAT5e</text>
+        <rect class="dg-box" x="310" y="224" width="340" height="64" rx="10"/>
+        <text class="dg-t" x="480" y="251" text-anchor="middle">sw01 · TP-Link TL-SG108</text>
+        <text class="dg-m" x="480" y="276" text-anchor="middle">8-port gigabit switch</text>
+        <rect class="dg-box" x="20" y="360" width="280" height="170" rx="10"/>
+        <text class="dg-t" x="40" y="398">ws01 · Workstation</text>
+        <text class="dg-s" x="40" y="430">Windows 11</text>
+        <text class="dg-s" x="40" y="456">RX 9060 XT · 16 GB VRAM</text>
+        <text class="dg-s" x="40" y="482">Runs the lab over SSH</text>
+        <rect class="dg-box hl" x="340" y="360" width="280" height="170" rx="10"/>
+        <text class="dg-t" x="360" y="398">srv01 · Server</text>
+        <text class="dg-s" x="360" y="430">Debian 13 on an Asus X555L</text>
+        <text class="dg-s" x="360" y="456">Pi-hole: DNS + DHCP</text>
+        <text class="dg-s" x="360" y="482">CasaOS + Docker</text>
+        <text class="dg-m" x="360" y="510">10.0.0.151 (static)</text>
+        <rect class="dg-box plan" x="660" y="360" width="280" height="170" rx="10"/>
+        <text class="dg-t" x="680" y="398">ai01 · AI node</text>
+        <text class="dg-s" x="680" y="430">ASUS TUF A16</text>
+        <text class="dg-s" x="680" y="456">Headless Linux</text>
+        <text class="dg-s" x="680" y="482">RX 7700S · 8 GB VRAM</text>
+        <text class="dg-m" x="680" y="510">local LLM: planned</text>
+        <text class="dg-m" x="480" y="572" text-anchor="middle">Every device gets its IP address and DNS from Pi-hole on srv01</text>
+      </svg>
+    </template>
+
+    <template id="homelab-log">
+      <details class="log">
+        <summary>Troubleshooting log: 7 tickets, plus what's next</summary>
+        <div class="log-body">
+          <div>
+            <h4>Tickets, newest first</h4>
+            <ol class="tickets">
+              <li><span class="tid">HL-006 · Nov 29, 2026</span>
+                <span><b>Symptom:</b> the CasaOS installer failed every run with "Failed to download package", though <code>curl</code> and <code>wget</code> fetched the same file fine by hand.</span>
+                <span><b>Root cause:</b> <code>dhcpcd</code> had left the server with no DNS servers, so it used its own Pi-hole. The installer restarts Docker, which took DNS down for a few seconds just as it started downloading. Found with <code>bash -x</code> and the installer's hidden <code>wget-log</code>.</span>
+                <span><b>Fix:</b> disabled <code>dhcpcd</code>'s resolv.conf hook and gave the server its own upstream DNS. Lesson: infrastructure servers shouldn't depend on themselves for DNS.</span></li>
+              <li><span class="tid">HL-005 · Nov 29, 2026</span>
+                <span><b>Symptom:</b> a phone had a Pi-hole lease but ads weren't blocked and it sent Pi-hole no queries.</span>
+                <span><b>Root cause:</b> the Xfinity gateway advertises Comcast's IPv6 DNS servers, and the phone preferred them.</span>
+                <span><b>Fix:</b> set the phone's DNS manually to Pi-hole. A network-wide fix is still open.</span></li>
+              <li><span class="tid">HL-004 · Nov 29, 2026</span>
+                <span><b>Symptom:</b> the workstation's Ethernet showed 192.168.1.100 with no gateway.</span>
+                <span><b>Root cause:</b> no cable plus a leftover static IP; the PC had been on Wi-Fi the whole time.</span>
+                <span><b>Fix:</b> plugged it into the switch and set IP and DNS back to DHCP.</span></li>
+              <li><span class="tid">HL-003 · Nov 29, 2026</span>
+                <span><b>Symptom:</b> SSH still asked for a password after the key was copied.</span>
+                <span><b>Root cause:</b> permissions on <code>~/.ssh</code>.</span>
+                <span><b>Fix:</b> <code>chmod 700 ~/.ssh</code> and <code>chmod 600 authorized_keys</code>; confirmed with <code>ssh -v</code> ("Server accepts key").</span></li>
+              <li><span class="tid">HL-002 · Nov 28, 2026</span>
+                <span><b>Symptom:</b> the server showed no network: interface down.</span>
+                <span><b>Root cause:</b> I was checking the Wi-Fi interface instead of Ethernet, and one cable or port had dropped to 100 Mbps.</span>
+                <span><b>Fix:</b> found the right interface with <code>ip -br a</code> and <code>dmesg</code>; kept the connection that held 1 Gbps.</span></li>
+              <li><span class="tid">HL-001 · Nov 28, 2026</span>
+                <span><b>Symptom:</b> boot showed DMAR fault and TPM timeout errors.</span>
+                <span><b>Root cause:</b> IOMMU and TPM firmware quirks on older Intel hardware.</span>
+                <span><b>Fix:</b> confirmed harmless (filesystem check clean) and documented it.</span></li>
+              <li><span class="tid">HL-000 · Nov 28, 2026</span>
+                <span><b>Symptom:</b> the laptop went back to the BIOS instead of booting the installer.</span>
+                <span><b>Root cause:</b> the ISO had been copied onto the USB stick as a file instead of written to it.</span>
+                <span><b>Fix:</b> rewrote it with Rufus (GPT, UEFI, DD image mode).</span></li>
+            </ol>
+          </div>
+          <div>
+            <h4>Known gaps</h4>
+            <ul class="plain">
+              <li>Xfinity won't allow a DHCP range under two addresses, so up to two devices can still get its DNS.</li>
+              <li>Phones prefer the gateway's IPv6 DNS; fixed per device for now.</li>
+              <li>No UPS yet, so a power cut stops the server instantly.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Next</h4>
+            <ul class="plain">
+              <li>WireGuard VPN for secure remote access</li>
+              <li>A Windows Server VM lab for Active Directory, Group Policy, password resets and account unlocks</li>
+              <li>Local LLM (Qwen3.5) on the AI node, plus a small watchdog model that reads the server's logs</li>
+              <li>A ticketing system (GLPI or osTicket) with AI-created tickets based on real server issues</li>
+              <li>Uptime monitoring, RAID 1 mirroring and a separate 3-2-1 backup</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </template>
 
     <section id="certs" aria-label="Certifications and education">
       <div class="label">Certifications &amp; education</div>
@@ -263,10 +378,11 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; max-widt
       <div class="label">Skills</div>
       <dl class="skills">
         <div><dt>Support</dt><dd>Troubleshooting, customer service, clear communication with non-technical users, OS installation and configuration, organization</dd></div>
-        <div><dt>Systems</dt><dd>Windows, Linux (Debian), macOS, iOS, Android, virtual machines</dd></div>
-        <div><dt>Networking</dt><dd>TCP/IP fundamentals, DNS, DHCP, VPN configuration, nginx, TLS with Let's Encrypt</dd></div>
+        <div><dt>Hardware</dt><dd>Drive health checks (SMART), HDD-to-SSD swaps, OS installs from bootable USB, cabling a switched network</dd></div>
+        <div><dt>Systems</dt><dd>Windows, Linux (Debian), macOS, iOS, Android, virtual machines, Docker</dd></div>
+        <div><dt>Networking</dt><dd>TCP/IP fundamentals, DNS, DHCP, static IP addressing, Pi-hole, VPN configuration, nginx, TLS with Let's Encrypt</dd></div>
         <div><dt>Microsoft &amp; ITSM</dt><dd>Active Directory, Entra ID, Intune, Exchange Online, Microsoft 365, Power BI, Power Automate, ServiceNow</dd></div>
-        <div><dt>Security</dt><dd>Server hardening (Content-Security-Policy, HSTS, least-privilege file ownership, privacy-preserving logging), SSRF prevention, password hashing, signed webhooks, prompt-injection defences</dd></div>
+        <div><dt>Security</dt><dd>SSH key-only login, UFW firewall rules, automatic security updates, server hardening (Content-Security-Policy, HSTS, least-privilege file ownership, privacy-preserving logging), SSRF prevention, password hashing, signed webhooks, prompt-injection defences</dd></div>
         <div><dt>Programming</dt><dd>Python, JavaScript, TypeScript, Java, C++, C#, HTML / CSS, SQL</dd></div>
         <div><dt>Data</dt><dd>MySQL, SQLite, Firebase, pandas, web scraping, data cleaning and matching</dd></div>
         <div><dt>Tools</dt><dd>Git and GitHub, Playwright, Claude Agent SDK, local AI models (Ollama)</dd></div>
@@ -280,7 +396,7 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 8px; max-widt
 
     <footer>
       <p id="footer-contact"></p>
-      <p>Hand-built as one HTML file with no framework, so it loads fast. Updated November 2026.</p>
+      <p>Hand-built as one HTML file with no framework, so it loads fast. Updated December 2026.</p>
     </footer>
   </div>
 </div>
@@ -300,6 +416,17 @@ const CONTACT = [
 ];
 
 const FEATURED = [
+  {
+    name: "Home lab: a three-machine network", id: "homelab", svg: "homelab-diagram", log: "homelab-log",
+    meta: ["Networking", "Nov 2026 – present", "Built and documented solo"],
+    lede: "A home network built mostly from hardware I already owned: a Windows workstation, an old Asus laptop turned into a headless Debian server, and a gaming laptop wiped to be a local-AI node, all on a gigabit switch.",
+    problem: "I wanted network-wide ad and tracker blocking and self-hosted services, but the Xfinity gateway won't let me change the DNS server its DHCP hands out.",
+    built: "Checked a spare SSD's SMART health, swapped it in for the server's slow hard drive, verified the Debian ISO's SHA-256 hash and installed headless Debian 13. Hardened it with SSH key-only login (password and root login off), a UFW firewall and automatic security updates, and gave it a static IP. Deployed Pi-hole with Docker Compose, then moved DHCP from the gateway to Pi-hole after recording the gateway's settings as a rollback plan.",
+    result: "Devices on the network now get their address and DNS from Pi-hole, and an ad-block test scores about 70% on the default blocklist. Every problem along the way is logged as a ticket with symptom, root cause and fix.",
+    stat: ["7", "problems logged as tickets, each with symptom, root cause and fix"],
+    tags: ["Debian Linux", "SSH", "UFW", "Docker", "Pi-hole", "DNS / DHCP", "Hardware"],
+    links: [{ label: "Full build log on GitHub", href: "" }],   // set href once the homelab repo is public
+  },
   {
     name: "Who Owns Your Hospital?", href: "https://whoownsyourhospital.site", img: "img/hospital.webp",
     alt: "Map of U.S. hospitals colored by private-equity ownership, with search and filters",
@@ -367,6 +494,7 @@ const tagList = (tags) => { const ul = el("ul", "tags"); tags.forEach((t) => ul.
 const shot = (p, eager) => {
   const box = el(p.href ? "a" : "div", "shot" + (p.pixel ? " pixel" : ""));
   if (p.href) { box.href = p.href; box.target = "_blank"; box.rel = "noopener"; box.setAttribute("aria-label", p.name); }
+  if (p.svg) { box.append(document.getElementById(p.svg).content.cloneNode(true)); return box; }
   const img = el("img"); img.src = p.img; img.alt = p.alt; img.width = 960; img.height = 600;
   img.loading = eager ? "eager" : "lazy"; img.decoding = "async";
   box.append(img); return box;
@@ -387,6 +515,7 @@ contacts.forEach((c, i) => {
 const featured = document.getElementById("featured");
 FEATURED.forEach((p, i) => {
   const c = el("article", "case");
+  if (p.id) { c.id = p.id; c.style.scrollMarginTop = "32px"; }
   const h = el("h3");
   if (p.href) { const a = link({ label: p.name, href: p.href }); h.append(a); } else h.textContent = p.name;
   const meta = el("div", "meta");
@@ -397,7 +526,9 @@ FEATURED.forEach((p, i) => {
   });
   const stat = el("div", "stat"); stat.append(el("strong", null, p.stat[0]), el("span", null, p.stat[1]));
   c.append(shot(p, i === 0), meta, h, el("p", "lede", p.lede), story, stat, tagList(p.tags));
-  if (p.links.length) { const ls = el("div", "links"); p.links.forEach((l) => ls.append(link({ label: l.label + " ↗", href: l.href }))); c.append(ls); }
+  if (p.log) c.append(document.getElementById(p.log).content.cloneNode(true));
+  const links = p.links.filter((l) => l.href);
+  if (links.length) { const ls = el("div", "links"); links.forEach((l) => ls.append(link({ label: l.label + " ↗", href: l.href }))); c.append(ls); }
   featured.append(c);
 });
 

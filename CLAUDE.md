@@ -10,8 +10,8 @@ Completely separate from the projects it describes: never modify them from here,
   from `main` of github.com/thisguyhere123/portfolio → https://thisguyhere123.github.io/portfolio/
   (this repo replaced the old Jekyll portfolio on 2026-10-29 at Eben's request). Commit the built files too.
 - Target roles (changed 2026-11-24 to match Eben's resume): help desk, IT support, IT internship, cybersecurity.
-  Order: About, Experience (FedEx developer + courier, home lab), Projects (hospital site first, then swarm and
-  Scrape Anything), Certifications & education, Skills, More projects (games). Facts about Eben (jobs, certs,
+  Order: About, Experience (FedEx developer + courier, home lab), Projects (home lab first since 2026-12-08, then
+  hospital site, swarm and Scrape Anything), Certifications & education, Skills, More projects (games). Facts about Eben (jobs, certs,
   education, the hospital site's ~20,000 visits/month) come from the resume pasted on 2026-11-24.
 - Visit counter: GoatCounter, off until `GOATCOUNTER_CODE` in the page script is set (no cookies, no IPs).
 - `src/img/*.webp`: 960×600 project screenshots (Playwright captures, cropped with Pillow; pixel art kept unscaled).
@@ -29,6 +29,8 @@ the intro and footer; fast (no framework); works on phones.
 - Not public yet: deploying it or adding contact details (email, LinkedIn) needs Eben's go-ahead.
 
 ## Projects described (read-only sources)
+- Home lab: Eben's "Homelab Build Log" PDF (pasted 2026-12-08); README for its own repo drafted at
+  `C:\Users\Eben\homelab\README.md`. The "Full build log on GitHub" link in `FEATURED` stays hidden until that repo exists.
 - Who Owns Your Hospital?: `C:\Users\Eben\PE Hospital Map` (live at whoownsyourhospital.site)
 - Scrape Anything: `C:\Users\Eben\web-scraper`
 - Market Research Swarm: `C:\Users\Eben\projects\market-swarm`

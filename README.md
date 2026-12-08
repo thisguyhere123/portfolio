@@ -2,7 +2,8 @@
 
 Live at **https://thisguyhere123.github.io/portfolio/**
 
-Software engineer focused on AI and security. The site covers:
+IT student seeking help desk, IT support and IT internship roles. The site covers:
+- a documented home lab: hardened Debian server, Pi-hole for DNS and DHCP, ticket-style troubleshooting log
 - a multi-agent LLM research pipeline hardened against prompt injection
 - an SSRF-safe web-scraping service
 - a hardened public-data website
